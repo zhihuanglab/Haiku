@@ -232,3 +232,7 @@ If you use Haiku, please also cite the upstream models it builds on.
   archivePrefix = {arXiv},
 }
 ```
+
+## License
+
+Haiku is released under the Penn Academic Software License (see [LICENSE](LICENSE)); it permits internal research and non-commercial use only. The VirTues code bundled in `src/virtues/` keeps its own license (CC BY-NC-ND 4.0, see `src/virtues/LICENSE.md`).
