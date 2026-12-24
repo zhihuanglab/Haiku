@@ -18,7 +18,7 @@ Demonstrates Haiku's data and cross-modal retrieval capabilities using preproces
 3. Computes Text-to-CODEX and H&E-to-CODEX retrieval with ground-truth comparison
 4. Visualizes top-5 retrieved patches as multi-channel composites with similarity scores
 
-Both notebooks are saved with their outputs. Region and tissue identifiers are replaced by neutral names.
+`patch_visualization.ipynb` is saved with its outputs; `case_example.ipynb` is saved without outputs and needs a GPU to run. The demo data is de-identified: regions carry neutral names, and patient numbers, tissue IDs and dates are removed from the captions.
 
 ## Data
 
