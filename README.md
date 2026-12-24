@@ -110,7 +110,7 @@ codex_emb = model.get_features_single_modality({"codex_embedding": codex}, modal
 
 ### 🖼️ 1. Patch Visualization
 
-[`example_retrieval/patch_visualization.ipynb`](example_retrieval/patch_visualization.ipynb) -- Visualize preprocessed CODEX + H&E patches with multi-channel biomarker overlays and whole-region mosaics. Data auto-downloads from `zhihuanglab/Haiku-demo-data`.
+[`example_retrieval/patch_visualization.ipynb`](example_retrieval/patch_visualization.ipynb) -- Visualize preprocessed CODEX + H&E patches with multi-channel biomarker overlays. Data auto-downloads from `zhihuanglab/Haiku-demo-data`.
 
 ### 🔎 2. Cross-Modal Retrieval
 
@@ -120,7 +120,7 @@ codex_emb = model.get_features_single_modality({"codex_embedding": codex}, modal
 
 [`downstream/`](downstream/) -- Biomarker inference (fusion PCC), linear probing, MIL classification/survival, single-patient counterfactual analysis (`11`, `12`), and the new cohort-scale counterfactual analysis of 71 lung cancer patients with patient-level statistics and tumor-grade prediction from the per-patient shift vectors ([`13_cohort_counterfactual_lung.ipynb`](downstream/13_cohort_counterfactual_lung.ipynb)).
 
-Pre-executed notebooks with all outputs are provided as `*_executed.ipynb` for reference.
+Notebook 13 and the example notebooks are provided with their outputs.
 
 ---
 

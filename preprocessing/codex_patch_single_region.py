@@ -13,10 +13,10 @@ from patchsum.utils import get_sliding_window_ROIs
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--region-id", default="REGION_ID")
+    parser.add_argument("--region-id", required=True)
     parser.add_argument("--data-root", default="/project/zhihuanglab/common/datasets/enable_data/full_regions")
     parser.add_argument("--mask-root", default="/data/enable_data/new_mask")
-    parser.add_argument("--output-root", default="/home/yancui/Haiku/resources/example_data/amm-49489/processed/codex_patches")
+    parser.add_argument("--output-root", required=True)
     parser.add_argument("--patch-size", type=int, default=256)
     parser.add_argument("--stride-ratio", type=float, default=0.7)
     parser.add_argument("--max-patches", type=int, default=None, help="Optional cap for fast demo.")

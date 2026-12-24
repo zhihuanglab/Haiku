@@ -1,4 +1,4 @@
-"""Population-scale per-patient counterfactual inference (Methods 4.5.8).
+"""Population-scale per-patient counterfactual inference (Methods, 'Population-scale per-patient counterfactual inference').
 
 For every patient of a cohort whose recorded value of the edited field is the
 factual value (lung: survival status Deceased) we build two metadata-only
@@ -217,7 +217,7 @@ class FusedReadout:
     score-weighted marker prevalence.
 
     weight_mode 'raw'     : weights are the fused scores s_ij themselves
-                            (Methods 4.5.8, the published configuration)
+                            (Methods, 'Population-scale per-patient counterfactual inference', the published configuration)
                 'softmax' : weights softmax(s_i.) over the K neighbours
     mask_self             : drop the query's own region from the gallery
                             (False in the published configuration)

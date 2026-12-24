@@ -15,5 +15,6 @@ class HaikuPaths:
     overlap_new_json: str = "/home/yancui/Haiku/preprocessing/overlap_samples_new.json"
     holdout_csv: str = "/home/yancui/tier2_acquisition_ids_huanglab (3).csv"
     image_skip_txt: str = "/data/enable_data/image_skip.txt"
+    excluded_regions_txt: str = "/home/yancui/Haiku/resources/excluded_regions.txt"
     test_regions_txt: str = "/home/yancui/OmicsAnnotator/test_regions.txt"
     liver_cancer_csv: str = "/home/yancui/s4769_microe_annotations.csv"

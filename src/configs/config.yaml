@@ -49,7 +49,7 @@ loss:
   margin: 0.0
 
 training:
-  epochs: 50
+  epochs: 25
   warmup_batches: 1000
   text_lr: 5e-6
   codex_lr: 1e-5

@@ -9,7 +9,6 @@ Demonstrates Haiku's data and cross-modal retrieval capabilities using preproces
 [`patch_visualization.ipynb`](patch_visualization.ipynb) visualizes preprocessed CODEX + H&E patches:
 - Multi-channel biomarker views (DAPI, CD3e, CD8, PanCK, Ki67, CD20, etc.)
 - RGB composite overlays (R=PanCK, G=CD3e, B=DAPI)
-- Whole-region mosaics reconstructed from 262 patches
 
 ### Case Example: Embedding Inference + Retrieval
 
@@ -19,7 +18,7 @@ Demonstrates Haiku's data and cross-modal retrieval capabilities using preproces
 3. Computes Text-to-CODEX and H&E-to-CODEX retrieval with ground-truth comparison
 4. Visualizes top-5 retrieved patches as multi-channel composites with similarity scores
 
-**Pre-executed versions** (`*_executed.ipynb`) are included with all outputs for reference.
+Both notebooks are saved with their outputs. Region and tissue identifiers are replaced by neutral names.
 
 ## Data
 

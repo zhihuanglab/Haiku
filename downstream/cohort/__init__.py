@@ -1,4 +1,4 @@
-"""Cohort-scale per-patient counterfactual inference (Methods 4.5.8).
+"""Cohort-scale per-patient counterfactual inference (Methods, 'Population-scale per-patient counterfactual inference').
 
 cohort_counterfactual  per-patient Deceased -> Alive survival edit, fused
                        H&E + text retrieval and the per-patient effect matrix

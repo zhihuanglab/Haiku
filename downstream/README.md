@@ -6,38 +6,45 @@ Notebooks for evaluating Haiku embeddings on downstream tasks.
 
 | # | Notebook | Task |
 |---|----------|------|
-| 03 | `03_knn_retrieval.ipynb` | kNN-based cross-modal retrieval with Recall@K metrics |
-| 04 | `04_zero_shot.ipynb` | Zero-shot classification via text-prototype similarity |
-| 05 | `05_retrieval.ipynb` | Cross-modal retrieval analysis (Codex/H&E/Text) |
+| 03 | `03_knn_retrieval.ipynb` | Nearest-neighbour patch annotation, macro F1 (Fig. 2g–i) |
+| 04 | `04_zero_shot.ipynb` | Zero-shot classification with text prompts (Fig. 2k) |
+| 05 | `05_retrieval.ipynb` | Cross-modal retrieval, Recall@K (Fig. 2d–f) |
 | 06 | `06_biomarker_inference.ipynb` | Fusion retrieval + per-biomarker Pearson correlation (PCC) |
-| 07 | `07_linear_probing.ipynb` | Linear probes on precomputed (frozen) embeddings |
+| 07 | `07_linear_probing.ipynb` | Linear probes on frozen embeddings: patch split (Fig. 3b) and slice split (Supplementary Fig. S12) |
 | 08 | `08_mil_classification.ipynb` | MIL treatment-response classification (melanoma; CRC pooled over FOLFIRI/FOLFOX + bevacizumab), five encoders, nested CV with per-encoder HP selection |
 | 09 | `09_mil_survival.ipynb` | MIL-Cox CRC survival, five encoders, nested CV with per-encoder HP selection, pooled C-index + Kaplan–Meier |
-| 11 | `11_perturbation_tnbc_metadata_only.ipynb` | Counterfactual metadata perturbation (TNBC, BH-FDR adjusted p-values) |
-| 12 | `12_perturbation_lung_metadata_only.ipynb` | Counterfactual metadata perturbation (Lung, BH-FDR adjusted p-values) |
+| 11 | `11_perturbation_tnbc_metadata_only.ipynb` | Counterfactual metadata perturbation (TNBC, one patient; descriptive) |
+| 12 | `12_perturbation_lung_metadata_only.ipynb` | Counterfactual metadata perturbation (lung, one patient; descriptive) |
 | 13 | `13_cohort_counterfactual_lung.ipynb` | Cohort-scale per-patient counterfactual (71 Deceased lung patients; patient-level tests, clustering, grade classifier) |
 
-## 🏷️ Canonical Label Harmonization (03 / 04 / 05)
+## 🎯 Evaluation Pool (03 – 07)
 
-Notebooks `03_knn_retrieval`, `04_zero_shot`, and `05_retrieval` apply the
-`canon_tissue` / `canon_disease` maps (ported from
-[`sphere-vlm/src/training/zero_shot_canon.py`](../../sphere-vlm/src/training/zero_shot_canon.py))
-to collapse surface-form variants of tissue and disease labels into a small
-canonical vocabulary (e.g. `colon`, `rectum`, `sigmoid colon` → `Colon/Rectum`;
-`breast cancer`, `breast disease` → `Breast Cancer`). Labels that map to
-`None` (undefined / `u/a` / `unknown` / etc.) are dropped before retrieval
-and zero-shot evaluation.
+The precomputed embeddings cover 51,831 patches of 399 test regions, listed in
+`TEST_REGIONS_TXT` (one region per line). As in the manuscript, notebooks 03–07
+evaluate only the 42,340 patches of the 336 regions whose patients do not appear in
+the training set, listed in `PATIENT_DISJOINT_TXT` and applied by
+`haiku.splits.patient_disjoint_pool`.
+
+Notebooks 03, 04, 05 and 07 use the functions in
+[`src/haiku/patch_eval.py`](../src/haiku/patch_eval.py), which produced the published
+values. Label rules: tissue type and tumor grade are mapped to the categories in the
+manuscript (`CAT_MAP`), undefined labels are dropped, and tumor grade, T stage and
+N stage are evaluated on patches of cancer regions only. ROSIE and GigaTIME are
+compared through their saved predictions for the same patches; running those two
+models is not part of this repository.
 
 ## 🔬 Biomarker Inference (06)
 
 Uses **fusion retrieval** (H&E + metadata text embeddings) to predict
 biomarker expression via weighted top-K nearest neighbors, scored with
 per-biomarker Pearson correlation (PCC) against held-out CODEX ground truth.
+All gallery patches from the query's own tissue core are excluded before ranking.
 Compared against H&E-only and MUSK baselines.
 
 ## 🧪 Linear Probing & MIL (07 / 08 / 09)
 
-Linear probes (07) run over frozen Haiku embeddings. MIL classification
+Linear probes (07) run over frozen Haiku embeddings, with patch-level folds and
+with whole slices held out. MIL classification
 (08) and MIL survival (09) compare five frozen spatial-proteomics encoders
 (Haiku(mIF) after the projection head, KRONOS, Eva, VirTues (official),
 VirTues (ours)) on the same held-out acquisitions and marker channels; only the
@@ -60,16 +67,17 @@ prediction using multiple-instance learning"):
   two-sided paired patient-clustered bootstrap tests against Haiku (B = 2,000).
 
 Set `RUN_TRAINING = True` in the config cell to rerun the nested CV; otherwise
-the notebooks recompute all statistics and plots from the saved out-of-fold
-predictions in `downstream/mil_outputs/`.
+the notebooks recompute all statistics and plots from the out-of-fold
+predictions of an earlier run in `downstream/mil_outputs/` (not part of this repository).
 
 ## 🧬 Counterfactual Perturbation (11 / 12)
 
 Metadata-only in-silico perturbation: disease-level text is counterfactually
 edited while fixing tissue morphology, and fusion retrieval recovers the
-shifted niche. Disease-level violin comparisons use Mann–Whitney U with
-**Benjamini–Hochberg FDR correction**; the significance stars overlaid on
-plots are driven by the BH-adjusted q-values (thresholds `<0.001 / 0.01 / 0.05`).
+shifted niche. The query patches of one patient are not independent replicates, so
+the per-cluster biomarker shifts are reported descriptively, without a hypothesis
+test. The T- and N-stage composition of the retrieved patches is compared with a
+two-sided Mann–Whitney U test with Benjamini–Hochberg correction.
 
 ## 👥 Cohort-Scale Counterfactual (13)
 
@@ -91,7 +99,9 @@ inference is at the patient level:
   vectors;
 - grade 3 vs grade 2 ℓ<sub>1</sub>-logistic regression under nested CV (outer
   stratified 5-fold, inner stratified 3-fold over C), pooled out-of-fold AUROC
-  with a 2,000-permutation P.
+  with a 2,000-permutation P. The grade field is removed from both captions for
+  this analysis (AUROC 0.722, Fig. 6g,h); the run with grade kept (0.815) is a
+  reference.
 
 The logic lives in [`cohort/`](cohort/) (`cohort_counterfactual.py`,
 `cohort_stats.py`, `cohort_plots.py`); outputs (effect matrix, per-marker
@@ -112,10 +122,8 @@ in under a minute on one GPU.
 
 ## ⚙️ Requirements
 
-These notebooks require precomputed Haiku embeddings. Generate them with:
-
-```bash
-python examples/extract_haiku_multimodal_embeddings.py \
-    --checkpoint checkpoints/Trimodal_20260303-0300_full_trainset/clip_checkpoint_epoch_24.pth \
-    --output-dir outputs/multimodal_embeddings
-```
+These notebooks require precomputed Haiku embeddings, one row per patch, saved as
+`he_embedding.pt`, `codex_embedding.pt`, `text_embedding.pt` and `region_label.pt`
+(index of each patch's region in the sorted region list). The baselines use the files
+named in each notebook. The held-out paired atlas behind them is not public. The
+slice folds of notebook 07 match the published ones with scikit-learn 1.5.2.

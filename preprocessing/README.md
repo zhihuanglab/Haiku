@@ -42,7 +42,7 @@ Extract normalized CODEX patches using a sliding window over the tissue mask.
 ```bash
 # Single region
 python codex_patch_single_region.py \
-    --region-id REGION_ID \
+    --region-id <REGION_ID> \
     --data-root /path/to/raw_data \
     --mask-root /path/to/masks \
     --output-root /path/to/output/codex_patches \
@@ -65,7 +65,7 @@ Extract H&E patches at the same coordinates as CODEX patches.
 
 ```bash
 python he_patch_from_codex_ids.py \
-    --region-id REGION_ID \
+    --region-id <REGION_ID> \
     --codex-patch-root /path/to/codex_patches \
     --full-regions-root /path/to/raw_data \
     --he-output-root /path/to/output/he_patches

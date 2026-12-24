@@ -72,14 +72,19 @@ def plot_clustermap(X, markers, Zp, po, mo):
     return fig
 
 
-def plot_grade_classifier(g, n_top=7):
-    """Pooled out-of-fold ROC and fold-averaged Lasso coefficients."""
+def plot_grade_classifier(g, n_top=7, reference=None):
+    """Pooled out-of-fold ROC and fold-averaged Lasso coefficients of `g` (primary,
+    grade field removed); `reference` (grade field kept) adds a grey ROC curve."""
     y = g['y']
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    if reference is not None:
+        a1.plot(reference['fpr'], reference['tpr'], lw=1.6, color='#B8C5C6',
+                label=f"grade kept (reference), AUROC {reference['auroc']:.3f}")
     a1.plot(g['fpr'], g['tpr'], lw=2.4, color='#2C6FB5',
-            label=f"AUROC {g['auroc']:.3f}\n$P_{{perm}}$ "
+            label=('grade removed, ' if reference is not None else '')
+                  + f"AUROC {g['auroc']:.3f}\n$P_{{perm}}$ "
                   + (f"< {1 / len(g['null']):.0e}" if g['p_perm'] == 0
-                     else f"= {g['p_perm']:.3f}"))
+                     else f"= {g['p_perm']:.1e}"))
     a1.plot([0, 1], [0, 1], ls='--', color='#888')
     a1.set_xlabel('false positive rate')
     a1.set_ylabel('true positive rate')

@@ -21,10 +21,10 @@ def parse_patch_name(stem: str, region_id: str):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--region-id", default="REGION_ID")
-    parser.add_argument("--codex-patch-root", default="/home/yancui/Haiku/resources/example_data/amm-49489/processed/codex_patches")
+    parser.add_argument("--region-id", required=True)
+    parser.add_argument("--codex-patch-root", required=True)
     parser.add_argument("--full-regions-root", default="/project/zhihuanglab/common/datasets/enable_data/full_regions")
-    parser.add_argument("--he-output-root", default="/home/yancui/Haiku/resources/example_data/amm-49489/processed/he_patches")
+    parser.add_argument("--he-output-root", required=True)
     parser.add_argument("--max-patches", type=int, default=None)
     args = parser.parse_args()
 
